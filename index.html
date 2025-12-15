@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT Club </title>
+<link rel="icon" href="./mt-club/logo-MT.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1> MT Club</h1>
+<p>MT (Medical Technology) Club is a student organization focused on health sciences. It aims to develop students’ scientific and practical skills through workshops, medical training, and health awareness campaigns. The club bridges academic knowledge with practical application, preparing students for the healthcare
+     field while promoting teamwork and professional responsibility.</p>
+
+<div class="slider-wrapper">
+    <button class="nav prev" onclick="move(-1)">&#10094;</button>
+
+    <div class="slider-track" id="track">
+        <div class="slide"><img src="./mt-club/1.jpg"></div>
+        <div class="slide"><img src="./mt-club/2.jpg"></div>
+        <div class="slide"><img src="./mt-club/3.jpg"></div>
+        <div class="slide"><img src="./mt-club/4.jpg"></div>
+        <div class="slide"><img src="./mt-club/5.jpg"></div>
+        <div class="slide"><img src="./mt-club/6.jpg"></div>
+        <div class="slide"><img src="./mt-club/7.jpg"></div>
+        <div class="slide"><img src="./mt-club/8.jpg"></div>
+        <div class="slide"><img src="./mt-club/9.jpg"></div>
+        <div class="slide"><img src="./mt-club/10.jpg"></div>
+    </div>
+
+    <button class="nav next" onclick="move(1)">&#10095;</button>
+</div>
+
+<section class="committees-wrapper"></section>
+<section class="committees">
+<div class="committees-text">
+<h3>Our Main Committees</h3>
+<p>
+MT Club is organized into specialized committees that work together
+to support students academically, professionally, and creatively.
+</p>
+</div>
+
+
+<ul class="committees-list">
+<li data-desc="Provides scientific content, workshops, and academic sessions related to medical technology.">
+<span>01</span> Academic Committee
+</li>
+<div class="committee-desc" id="committeeDesc"></div>
+
+
+<li data-desc="Manages members, follows up performance, and ensures teamwork and commitment inside the club.">
+<span>02</span> HR Committee
+</li>
+<li data-desc="Responsible for social media, design, photography, and promoting events and activities.">
+<span>03</span> Media & Marketing
+</li>
+</ul>
+
+</section>
+</section>
+
+
+
+
+
+
+
+
+<h2>if you want to join to this club</h2>
+<div class="form-container">
+      <form class="form" id="myForm">
+        <div class="form-group">
+          <label for="userName">Your Name</label>
+          <input type="text" id="userName" name="name" required="">
+        </div>
+        <div class="form-group">
+          <label for="department">Your Department</label>
+          <input type="text" id="department" name="name" required="">
+        </div>
+        <div class="form-group">
+          <label for="year">Academic year</label>
+          <input type="text" id="year" name="name" required="">
+        </div>
+            <div class="form-group">
+      <label>Choose a section</label>
+      <div class="glass-radio-group">
+        <input type="radio" name="color" id="glass-silver" value="Academic" checked>
+        <label for="glass-silver">Academic</label>
+
+        <input type="radio" name="color" id="glass-gold" value="HR">
+        <label for="glass-gold">HR</label>
+
+        <input type="radio" name="color"id="glass-platinum" value="Media">
+        <label for="glass-platinum">Media</label>
+
+        <div class="glass-glider"></div>
+      </div>
+    </div>
+        <div class="form-group">
+          <label for="textarea">How Can We Help You?</label>
+          <textarea name="textarea" id="textarea" rows="10" cols="50" required="">          </textarea>
+        </div>
+<button class="vista-button"><div>Submit</div></button>
+
+      </form>
+    </div>
+    <div class="modal-overlay" id="modal">
+  <div class="modal-card">
+    <h2>Submitted Data</h2>
+    <p><strong>Name:</strong> <span id="mName"></span></p>
+    <p><strong>Department:</strong> <span id="mDept"></span></p>
+    <p><strong>Color:</strong> <span id="mColor"></span></p>
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+
+<script>
+
+
+  document.getElementById("myForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    document.getElementById("mName").textContent =
+      document.getElementById("userName").value;
+
+    document.getElementById("mDept").textContent =
+      document.getElementById("department").value;
+
+    document.getElementById("mColor").textContent =
+      document.querySelector('input[name="color"]:checked').value;
+
+    document.getElementById("modal").style.display = "flex";
+  });
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+
+
+
+
+
+
+
+const slides = document.querySelectorAll('.slide');
+const track = document.getElementById('track');
+let index = 2; // middle
+
+function update(){
+    slides.forEach((s,i)=>{
+        s.classList.remove('active','side');
+        if(i === index){
+            s.classList.add('active');
+        } else {
+            s.classList.add('side');
+        }
+    });
+
+    const slideWidth = slides[index].offsetWidth + 30;
+    const wrapperWidth = document.querySelector('.slider-wrapper').offsetWidth;
+
+    const offset =
+        wrapperWidth / 2 -
+        slideWidth / 2 -
+        slides[index].offsetLeft;
+
+    document.getElementById('track').style.transform =
+        `translateX(${offset}px)`;
+}
+
+function move(step){
+    index += step;
+    if(index < 0) index = slides.length - 1;
+    if(index >= slides.length) index = 0;
+    update();
+}
+
+slides.forEach((slide,i)=>{
+    slide.addEventListener('click',()=>{
+        index = i;
+        update();
+    });
+});
+
+window.addEventListener('resize', update);
+update();
+
+
+const items = document.querySelectorAll('.committees-list li');
+const desc = document.getElementById('committeeDesc');
+
+
+items.forEach(item => {
+item.addEventListener('click', () => {
+// put description text
+desc.textContent = item.getAttribute('data-desc');
+
+
+// move description right after clicked li
+item.insertAdjacentElement('afterend', desc);
+
+
+// show description
+desc.style.display = 'block';
+});
+});
+</script>
+
+</body>
+</html>
